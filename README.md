@@ -1,6 +1,6 @@
 # Usage Nano for Windows
 
-**Version 0.6.8** · Portable desktop widget and tray indicator
+**Version 0.6.9** · Portable desktop widget and tray indicator
 
 [Download the latest release](https://github.com/zerodensity/gptusage-nano-releases/releases/latest)
 
@@ -9,7 +9,7 @@ See your remaining weekly Codex allowance beside the clock. The desktop card add
 ## Get started
 
 1. Install the [Codex CLI](https://developers.openai.com/codex/cli/) and sign in with your own ChatGPT account using `codex login`. The app requires Windows and .NET Framework 4.8. Codex readings require internet access and an available weekly limit.
-2. Download `UsageNano-v0.6.8.zip` from Releases and extract it into a writable local folder. Keep the name `UsageNano.exe`.
+2. Download `UsageNano-v0.6.9.zip` from Releases and extract it into a writable local folder. Keep the name `UsageNano.exe`.
 3. Run the EXE. Double-click the tray number to toggle the widget. Single-click for details or right-click for sizes, startup and notification settings.
 
 ## Updating older installations
@@ -26,6 +26,12 @@ The version beside **Exit** shows the installed build. Right-click the tray icon
 
 - **Appearance** controls the card, size, position lock and always-on-top mode.
 - **Settings** contains low limit alerts, startup, **Codex account** and update status. Select the update status to check again. An available update installs automatically.
+
+## Google Antigravity
+
+Install the [Antigravity CLI](https://antigravity.google/docs/getting-started/?tab=cli) 1.5.22 or later and sign in with your own Google account. Verify [agy usage](https://antigravity.google/docs/cli/commands/usage/) prints percentage rows. Nano checks the default Windows CLI directory and PATH. No open quota panel is needed.
+
+Every five minutes Nano displays the model group with the lowest remaining percentage in either window. Both bars come from that group. Hover for all groups. A bullet marks the displayed group. The compact tile prioritizes its weekly percentage. Missing CLI, sign-in errors, unsupported output or count-only limits leave no tile or section. Nano never reads Google credentials. Tested with simulated CLI output.
 
 ## Optional desktop limits
 
