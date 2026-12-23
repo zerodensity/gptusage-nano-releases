@@ -1,6 +1,6 @@
 # Usage Nano for Windows
 
-**Version 0.6.0** · Portable desktop widget and tray indicator
+**Version 0.6.1** · Portable desktop widget and tray indicator
 
 [Download the latest release](https://github.com/zerodensity/gptusage-nano-releases/releases/latest)
 
@@ -8,15 +8,19 @@ See your remaining weekly Codex allowance beside the clock. The desktop card add
 
 ## Get started
 
-1. Install the [Codex CLI](https://developers.openai.com/codex/cli/) and sign in with your own ChatGPT account using `codex login`. The app requires Windows, .NET Framework 4.8, internet access and an available weekly limit.
-2. Download `UsageNano-v0.6.0.zip` from Releases and extract it into a writable local folder. Keep the name `UsageNano.exe`.
+1. Install the [Codex CLI](https://developers.openai.com/codex/cli/) and sign in with your own ChatGPT account using `codex login`. The app requires Windows and .NET Framework 4.8. Codex readings require internet access and an available weekly limit.
+2. Download `UsageNano-v0.6.1.zip` from Releases and extract it into a writable local folder. Keep the name `UsageNano.exe`.
 3. Run the EXE. Double-click the tray number to toggle the widget. Single-click for details or right-click for sizes, startup and notification settings.
 
 ## Optional desktop limits
 
 Open **Settings > Usage limits** in Gemini for Windows or **Settings > Usage** in Claude for Windows. Leave that page open and choose **Refresh now** in the tray menu or wait for the next five-minute check. Nano reads the percentages the desktop app currently displays. It cannot refresh the provider page or check a closed panel.
 
-The card stacks available windows by provider. Compact mode adds a tile for each readable provider, showing weekly remaining when available and session remaining otherwise. Hover for labels. The tray number, alerts and details remain tied to Codex. Missing apps and unreadable panels leave no gaps in either view.
+The desktop widget shows one card with an equal section for each readable provider. Choose **Card size** once for the whole card. Logos, labels, bars and percentages line up even when one provider has only a weekly limit. A single reading is centered. If every provider has just one reading, the whole card becomes more compact.
+
+Unreadable providers disappear, including Codex if its CLI check fails. An empty card hides until a reading returns. A card you hid yourself stays hidden.
+
+Compact mode adds a tile for each readable provider, showing weekly remaining when available and session remaining otherwise. Hover for labels. The tray number, alerts and details remain tied to Codex. Missing desktop apps and unreadable panels leave no gaps.
 
 This feature uses Windows accessibility in the current desktop session. It supports English labels and reads no cookies or sign-in files. Gemini was tested with a live panel. Claude support is experimental and was tested with simulated readings only. Plans without a usage panel, translated labels and changes to app layouts can prevent detection.
 
