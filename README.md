@@ -1,15 +1,17 @@
 # Usage Nano for Windows
 
-**Version 0.6.9** · Portable desktop widget and tray indicator
+**Version 0.6.10** · Portable desktop widget and tray indicator
 
 [Download the latest release](https://github.com/zerodensity/gptusage-nano-releases/releases/latest)
 
 See your remaining weekly Codex allowance beside the clock. The desktop card adds a five-hour session row when your plan provides one. Each bar turns orange at 50% and red at 20%.
 
+Right-click the widget and open **Settings** to see each account with a current usage reading. If a provider omits the email, you can still check the source and remaining limits.
+
 ## Get started
 
 1. Install the [Codex CLI](https://developers.openai.com/codex/cli/) and sign in with your own ChatGPT account using `codex login`. The app requires Windows and .NET Framework 4.8. Codex readings require internet access and an available weekly limit.
-2. Download `UsageNano-v0.6.9.zip` from Releases and extract it into a writable local folder. Keep the name `UsageNano.exe`.
+2. Download `UsageNano-v0.6.10.zip` from Releases and extract it into a writable local folder. Keep the name `UsageNano.exe`.
 3. Run the EXE. Double-click the tray number to toggle the widget. Single-click for details or right-click for sizes, startup and notification settings.
 
 ## Updating older installations
