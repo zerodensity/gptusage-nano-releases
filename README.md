@@ -1,6 +1,6 @@
 # Usage Nano for Windows
 
-**Version 0.6.10** · Portable desktop widget and tray indicator
+**Version 0.6.11** · Portable desktop widget and tray indicator
 
 [Download the latest release](https://github.com/zerodensity/gptusage-nano-releases/releases/latest)
 
@@ -11,7 +11,7 @@ Right-click the widget and open **Settings** to see each account with a current 
 ## Get started
 
 1. Install the [Codex CLI](https://developers.openai.com/codex/cli/) and sign in with your own ChatGPT account using `codex login`. The app requires Windows and .NET Framework 4.8. Codex readings require internet access and an available weekly limit.
-2. Download `UsageNano-v0.6.10.zip` from Releases and extract it into a writable local folder. Keep the name `UsageNano.exe`.
+2. Download `UsageNano-v0.6.11.zip` from Releases and extract it into a writable local folder. Keep the name `UsageNano.exe`.
 3. Run the EXE. Double-click the tray number to toggle the widget. Single-click for details or right-click for sizes, startup and notification settings.
 
 ## Updating older installations
@@ -29,6 +29,31 @@ The version beside **Exit** shows the installed build. Right-click the tray icon
 - **Appearance** controls the card, size, position lock and always-on-top mode.
 - **Settings** contains low limit alerts, startup, **Codex account** and update status. Select the update status to check again. An available update installs automatically.
 
+## Accounts in one executable
+
+Right-click the tray number or widget and choose **Settings > Accounts**. The account manager is part of **UsageNano.exe**. No companion app, browser extension, developer mode or folder selection is needed. If Hermes is absent, choose a provider or **Skip to usage**. Opening Accounts never signs you in automatically.
+
+| Provider | Where to sign in | How to check |
+| --- | --- | --- |
+| ChatGPT / Codex | Codex CLI or the official web page | Check uses the local CLI. Web snapshots stay in Accounts to avoid mixing accounts. |
+| Gemini | Gemini Usage in your browser | Read tab, Paste rows or Desktop |
+| Claude | Claude Usage in your browser | Read tab, Paste rows or Desktop. A redirect to Upgrade provides no reading. |
+| Antigravity | Official AGY CLI | Check for the current model groups. A missing client offers a download link. |
+
+Choose **Continue with Google** on the provider page when offered. Each service manages its own session and may skip sign-in. The browser, desktop app, CLI and Hermes can use different accounts. Check the selected account before comparing readings. Nano does not collect passwords, cookies or OAuth tokens.
+
+**Read tab** lists open Chrome and Edge window titles locally. Select the window with the English usage page active and press **Read usage**. The reader checks the usage address and reads accessible text once. It cannot read closed tabs or refresh a website in the background. If the page layout is unsupported, use **Paste rows** with only the English limit labels and percentages. Never paste a password or code.
+
+Gemini and Claude snapshots can fill missing widget rows for up to five minutes. A live reading takes precedence and clears the snapshot. The menu and widget tooltip identify the source. Snapshots are kept in memory only. Automatic checks of existing sources still run every five minutes.
+
+## Optional Hermes reports
+
+Right-click Nano and enable **Settings > Use Hermes as fallback** to fill missing Codex or Claude readings. This is off by default. Nano looks for an existing Windows Hermes Agent CLI with a working `hermes usage --json` command. The app does not install Hermes or sign you in.
+
+Direct readings take priority. Nano checks Hermes only when a Codex check fails or the Claude desktop panel has no reading. An empty or unsupported report adds no placeholder. A Codex report requires a weekly percentage and a future reset. Claude uses account windows only. Gemini and Antigravity keep their existing sources.
+
+Hermes selects its own account, which may differ from the one in your desktop app. Check the source under **Settings**. Nano never combines windows from different sources. Low-limit alerts are suppressed for Hermes Codex reports because these reports may omit account identity. Hermes may contact its providers or refresh its own session. Nano does not import credentials.
+
 ## Google Antigravity
 
 Install the [Antigravity CLI](https://antigravity.google/docs/getting-started/?tab=cli) 1.5.22 or later and sign in with your own Google account. Verify [agy usage](https://antigravity.google/docs/cli/commands/usage/) prints percentage rows. Nano checks the default Windows CLI directory and PATH. No open quota panel is needed.
@@ -41,7 +66,7 @@ Open **Settings > Usage limits** in Gemini for Windows or **Settings > Usage** i
 
 The desktop widget shows one card with an equal section for each readable provider. Choose **Appearance > Widget size** once for both views. Each provider uses the same height as a compact tile (32, 36 or 48 logical pixels). Logos, labels, bars and percentages line up even when one provider has only a weekly limit. A single reading is centered. A second reading fits within the same height.
 
-Unreadable providers disappear, including Codex if its CLI check fails. An empty card hides until a reading returns. A card you hid yourself stays hidden.
+Unreadable providers disappear, including Codex if neither source returns a usable weekly window. An empty card hides until a reading returns. A card you hid yourself stays hidden.
 
 Compact mode adds a tile for each readable provider, showing weekly remaining when available and session remaining otherwise. Hover for labels. The tray number, alerts and details remain tied to Codex. Missing desktop apps and unreadable panels leave no gaps.
 
@@ -53,7 +78,7 @@ Version 0.5.0 and later check public GitHub releases on launch and every five mi
 
 The updater checks the ZIP checksum and executable version, then restarts the app. It keeps a recovery copy until the new window loop is ready. The EXE is unsigned. SHA-256 checksums verify integrity and do not authenticate the publisher.
 
-Codex usage data comes from your local Codex CLI session. No login is bundled. A question mark means the app could not confirm current usage. Check the tray menu for details. Avoid sharing screenshots that show your account information.
+By default, Codex usage data comes from your local Codex CLI session. No login is bundled. A question mark means the app could not confirm current usage. Check the tray menu for details. Avoid sharing screenshots that show your account information.
 
 This repository distributes binaries and documentation only. Use the versioned ZIP under Releases. GitHub's automatic source archives contain documentation only.
 
