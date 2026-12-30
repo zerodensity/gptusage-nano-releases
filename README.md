@@ -1,6 +1,6 @@
 # Usage Nano for Windows
 
-**Version 0.6.12** · Portable desktop widget and tray indicator
+**Version 0.6.13** · Portable desktop widget and tray indicator
 
 [Download the latest release](https://github.com/zerodensity/gptusage-nano-releases/releases/latest)
 
@@ -11,12 +11,24 @@ Right-click the widget and open **Settings** to see each account with a current 
 ## Get started
 
 1. Install the [Codex CLI](https://developers.openai.com/codex/cli/) and sign in with your own ChatGPT account using `codex login`. The app requires Windows and .NET Framework 4.8. Codex readings require internet access and an available weekly limit.
-2. Download `UsageNano-v0.6.12.zip` from Releases and extract it into a writable local folder. Keep the name `UsageNano.exe`.
+2. Download `UsageNano-v0.6.13.zip` from Releases and extract it into a writable local folder. Keep the name `UsageNano.exe`.
 3. Run the EXE. Double-click the tray number to toggle the widget. Single-click for details or right-click for sizes, startup and notification settings.
 
-## Rollback to the v0.6.10 feature set
+## Stability improvements in 0.6.13
 
-Version 0.6.12 restores the application code from v0.6.10 with updated version identifiers. The updater accepts newer versions only. Leave Nano running in a writable folder to receive the rollback automatically. No manual uninstall is needed. The v0.6.11 Accounts window, browser snapshots and Hermes integration are removed. Widget preferences are preserved.
+When the weekly window expires, Nano clears the old balance and requests a fresh one. It rejects malformed or ambiguous weekly readings. Only one desktop scan runs at a time. If a desktop app stops responding, optional panel readings can be unavailable until the scan returns. CLI checks continue independently.
+
+This version keeps the feature set restored in 0.6.12. Browser sign-in, snapshots and Hermes remain outside the build.
+
+## Preferences and removal
+
+If preferences cannot be read, Nano uses defaults for that run and protects the original file from changes. Exit Nano, make a recovery copy, then repair or rename the file and restart.
+
+To uninstall, turn off **Settings > Start with Windows**, choose **Exit**, then remove the extracted files. Keep `%LOCALAPPDATA%\UsageNano\widget.json` if you want to preserve preferences. No provider sign-out is needed.
+
+## Update recovery
+
+Nano follows HTTPS redirects only to the configured GitHub release path and supported GitHub asset hosts. The updater validates the ZIP hash, file names, size limits, assembly name and version. It keeps a backup until the new process signals readiness and survives the startup grace period. After a rollback, compatible clients skip that version until a manual retry or a newer release. The file `UsageNano.failed-update` beside the EXE contains only the failed tag. Versions before 0.6.13 do not understand this marker. Updates are unsigned and depend on trust in the publishing account and GitHub.
 
 ## Updating older installations
 
