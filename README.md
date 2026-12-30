@@ -1,6 +1,6 @@
 # Usage Nano for Windows
 
-**Version 0.6.15** · Portable desktop widget and tray indicator
+**Version 0.6.16** · Portable desktop widget and tray indicator
 
 [Download the latest release](https://github.com/zerodensity/gptusage-nano-releases/releases/latest)
 
@@ -11,12 +11,16 @@ Right-click the widget and open **Settings** to see each account with a current 
 ## Get started
 
 1. Install the [Codex CLI](https://developers.openai.com/codex/cli/) and sign in with your own ChatGPT account using `codex login`. The app requires Windows and .NET Framework 4.8. Codex readings require internet access and an available weekly limit.
-2. Download `UsageNano-v0.6.15.zip` from Releases and extract it into a writable local folder. Keep the name `UsageNano.exe`.
+2. Download `UsageNano-v0.6.16.zip` from Releases and extract it into a writable local folder. Keep the name `UsageNano.exe`.
 3. Run the EXE. Double-click the tray number to toggle the widget. Single-click for details or right-click for sizes, startup and notification settings.
+
+## Tray numbers in 0.6.16
+
+The indicator beside the clock uses the same Segoe UI Semibold font and Windows text rendering as the card percentage. It converts the smoothed edges to transparency so the taskbar can show through. The digits keep their height as the value changes, including at 100.
 
 ## Balanced card layout in 0.6.15
 
-The card uses Windows text rendering and one type size for the label, reset time and percentage. The default 216 × 36 card has a 26-pixel icon with a five-pixel inset and 12-pixel Segoe UI text. Both scale with the selected size. Adding a second row keeps the same columns, type size and icon placement. The tray icon and compact tiles are unchanged.
+The card uses Windows text rendering and one type size for the label, reset time and percentage. The default 216 × 36 card has a 26-pixel icon with a five-pixel inset and 12-pixel Segoe UI text. Both scale with the selected size. Adding a second row keeps the same columns, type size and icon placement.
 
 ## Stability improvements in 0.6.13
 
