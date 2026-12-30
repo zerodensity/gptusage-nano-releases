@@ -1,6 +1,6 @@
 # Usage Nano for Windows
 
-**Version 0.6.13** · Portable desktop widget and tray indicator
+**Version 0.6.14** · Portable desktop widget and tray indicator
 
 [Download the latest release](https://github.com/zerodensity/gptusage-nano-releases/releases/latest)
 
@@ -11,8 +11,12 @@ Right-click the widget and open **Settings** to see each account with a current 
 ## Get started
 
 1. Install the [Codex CLI](https://developers.openai.com/codex/cli/) and sign in with your own ChatGPT account using `codex login`. The app requires Windows and .NET Framework 4.8. Codex readings require internet access and an available weekly limit.
-2. Download `UsageNano-v0.6.13.zip` from Releases and extract it into a writable local folder. Keep the name `UsageNano.exe`.
+2. Download `UsageNano-v0.6.14.zip` from Releases and extract it into a writable local folder. Keep the name `UsageNano.exe`.
 3. Run the EXE. Double-click the tray number to toggle the widget. Single-click for details or right-click for sizes, startup and notification settings.
+
+## Clearer card text in 0.6.14
+
+The weekly card gives the label, reset date and percentage a full line. Larger text and a brighter date make them easier to read at the default 216 × 36 size. The progress bar now runs underneath. The compact tile and tray icon keep their existing design.
 
 ## Stability improvements in 0.6.13
 
@@ -55,7 +59,7 @@ Every five minutes Nano displays the model group with the lowest remaining perce
 
 Open **Settings > Usage limits** in Gemini for Windows or **Settings > Usage** in Claude for Windows. Leave that page open and choose **Refresh now** in the tray menu or wait for the next five-minute check. Nano reads the percentages the desktop app currently displays. It cannot refresh the provider page or check a closed panel.
 
-The desktop widget shows one card with an equal section for each readable provider. Choose **Appearance > Widget size** once for both views. Each provider uses the same height as a compact tile (32, 36 or 48 logical pixels). Logos, labels, bars and percentages line up even when one provider has only a weekly limit. A single reading is centered. A second reading fits within the same height.
+The desktop widget shows one card with an equal section for each readable provider. Choose **Appearance > Widget size** once for both views. Each section keeps the height of a compact tile (32, 36 or 48 logical pixels). A single limit uses a full-width bar beneath the text. Two limits share the same height with one bar per row.
 
 Unreadable providers disappear, including Codex if its CLI check fails. An empty card hides until a reading returns. A card you hid yourself stays hidden.
 
