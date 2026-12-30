@@ -1,6 +1,6 @@
 # Usage Nano for Windows
 
-**Version 0.6.14** · Portable desktop widget and tray indicator
+**Version 0.6.15** · Portable desktop widget and tray indicator
 
 [Download the latest release](https://github.com/zerodensity/gptusage-nano-releases/releases/latest)
 
@@ -11,12 +11,12 @@ Right-click the widget and open **Settings** to see each account with a current 
 ## Get started
 
 1. Install the [Codex CLI](https://developers.openai.com/codex/cli/) and sign in with your own ChatGPT account using `codex login`. The app requires Windows and .NET Framework 4.8. Codex readings require internet access and an available weekly limit.
-2. Download `UsageNano-v0.6.14.zip` from Releases and extract it into a writable local folder. Keep the name `UsageNano.exe`.
+2. Download `UsageNano-v0.6.15.zip` from Releases and extract it into a writable local folder. Keep the name `UsageNano.exe`.
 3. Run the EXE. Double-click the tray number to toggle the widget. Single-click for details or right-click for sizes, startup and notification settings.
 
-## Clearer card text in 0.6.14
+## Balanced card layout in 0.6.15
 
-The weekly card gives the label, reset date and percentage a full line. Larger text and a brighter date make them easier to read at the default 216 × 36 size. The progress bar now runs underneath. The compact tile and tray icon keep their existing design.
+The card uses Windows text rendering and one type size for the label, reset time and percentage. The default 216 × 36 card has a 26-pixel icon with a five-pixel inset and 12-pixel Segoe UI text. Both scale with the selected size. Adding a second row keeps the same columns, type size and icon placement. The tray icon and compact tiles are unchanged.
 
 ## Stability improvements in 0.6.13
 
@@ -59,7 +59,7 @@ Every five minutes Nano displays the model group with the lowest remaining perce
 
 Open **Settings > Usage limits** in Gemini for Windows or **Settings > Usage** in Claude for Windows. Leave that page open and choose **Refresh now** in the tray menu or wait for the next five-minute check. Nano reads the percentages the desktop app currently displays. It cannot refresh the provider page or check a closed panel.
 
-The desktop widget shows one card with an equal section for each readable provider. Choose **Appearance > Widget size** once for both views. Each section keeps the height of a compact tile (32, 36 or 48 logical pixels). A single limit uses a full-width bar beneath the text. Two limits share the same height with one bar per row.
+The desktop widget shows one card with an equal section for each readable provider. Choose **Appearance > Widget size** once for both views. Each section keeps the height of a compact tile (32, 36 or 48 logical pixels). Each row shows its progress bar beside the label. Providers without a reset time use the extra room for a longer bar.
 
 Unreadable providers disappear, including Codex if its CLI check fails. An empty card hides until a reading returns. A card you hid yourself stays hidden.
 
